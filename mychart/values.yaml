@@ -1,0 +1,52 @@
+cluster:
+   name: cluster01
+   baseDomain:  provider.datacenter-int.mtb.com
+
+provider:
+   vmClusterName: myvm-cluster.name 
+   vcenter: provider.datacenter-vcenter01
+   username: user-vcenter01
+   password: user-passwd01
+   datacenter: dc21
+   folder: vsp-folder-dc21
+   datastore:  provider.datacenter -ds01
+   defaultDatastore:  provider.datacenter -ds01
+   sshPublickey:  sshkey-provider
+   cacertificate:  cacert-provider
+   additionalTrustBundle: ca-bundle  
+
+network:
+   networkName: provider.datacenter-network01
+   apiVIP: provider.datacenter-network01
+   ingressVIP: provider.datacenter-network01
+
+imageName: img-cluster.name-x86-64
+
+imageContentSources: 
+  mirror: mir-cluster.name-x86-64
+
+masters:
+  cpus: 8
+  coresPerSocket: 4
+  memoryMB: 16
+  diskGB: 16
+  count: 3
+
+workers:
+  cpus: 8
+  coresPerSocket: 4
+  memoryMB: 16
+  diskGB: 16
+  count: 3
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: 
+     kubernetes.io/ingress.class: nginx
+     kubernetes.io/tls-acme: "true"
+

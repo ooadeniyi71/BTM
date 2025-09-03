@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-configmap
+data:
+  myvalue: "Hello World"
+{{- with .Values.service }}
+  mytype: {{ .type | quote }}
+  myport: {{ .port |  quote }}
+  myport0: {{ .port0 | default "8080" |  quote }}
+{{- end }}
+{{- $person := .Files.Get "yamls/person.yaml" | fromYaml }}
+greeting: |
+  Hi, my name is {{ $person.name }} and I am {{ $person.age }} years old.
+  My hobbies are {{ range $person.hobbies }}{{ . }} {{ end }}. 
